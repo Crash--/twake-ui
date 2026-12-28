@@ -72,3 +72,38 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Crash-- (CTO), 2026-11-27, from the reading menu of Twake Mail ([Crash--/twake-mail-frontend#1208](https://github.com/Crash--/twake-mail-frontend/issues/1208))
 - Why: MUI places a popover when it opens or renders, so a label that grows afterwards without a render (a page translated by the browser) pushes a menu opened near the right edge past the screen.
 - Scope: `Menu`, `Popover`, and `ActionsMenu`, `EditBadge`, `ContactPopover` that render them. Not `Select` nor `TextField` `select`: MUI opens its own `Menu` inside them, so covering them would take a twake-mui wrapper of each.
+
+## 2026-12-10, [Architecture] Any dialog can be moved
+
+- Decision: `Dialog` takes a `draggable` prop, off by default, and every dialog of the package takes it too. On desktop, a press on its `DialogTitle` or on a `DialogDragHandle` moves it, inside the window, and nothing else does: a dialog without a title needs a handle. A dialog on mobile or in full screen does not move, and turning `draggable` off puts it back in place. The buttons, links and fields of a title keep their click, the arrow keys stay with the fields (no keyboard drag), and the move cursor is the only visual of the handle.
+- Decided by: Camille Moussu (front-end developer), 2026-12-10, [#298](https://github.com/linagora/twake-ui/pull/298)
+- Why: Calendar built its own draggable paper, and the Twake guidelines forbid each app rebuilding a component; the composer of Twake Mail, in an iframe, needs a handle of the host, since the page never gets the pointer events of an iframe.
+- Scope: `Dialog`, `DialogDragHandle`, and every dialog built on `Dialog` (`Dialogs`, `SpotModal`, `NestedSelectResponsive`, `ConfirmDialogProvider`).
+
+## 2026-12-15, [Architecture] IntentDialog gets the intent function from the app
+
+- Decision: `IntentDialog` takes `create`, the `create` of an `Intents` of cozy-interapp built by the app (`new Intents({ client })` or `new Intents({ fetch })`), as the `create` prop of `IntentDialogOpener` in cozy-ui-plus; twake-mui does not depend on cozy-interapp nor on cozy-client.
+- Decided by: Crash-- (CTO), 2026-12-15, [linagora/twake-ui#309](https://github.com/linagora/twake-ui/pull/309)
+- Why: each app already builds its `Intents` its own way (cozy-client in Mail, the `fetchJSON` of twake-sdk in Contacts and Chat), and a dependency would tie every app of twake-mui to one cozy-interapp version.
+- Scope: `IntentDialog`; the apps bring cozy-interapp 0.24.1 or later.
+
+## 2026-12-15, [UX] How an intent dialog waits, fails and closes
+
+- Decision: `IntentDialog` waits 30 seconds for the service to call `notifyReadyToUse`, then fails. It does not check beforehand whether an app serves the intent: the stack decides, and a failure offers a retry and, when the app gives one, a link to the page of the service in a new tab, opened by the click itself. `hideCross` and `showCross` of the service say whether closing is allowed: no close button, no Escape and no click beside the dialog while it is not.
+- Decided by: Crash-- (CTO), 2026-12-15, [linagora/twake-ui#309](https://github.com/linagora/twake-ui/pull/309)
+- Why: a service that never says it is ready (app missing, signed out, unreachable) would leave the dialog loading, and a check by the front would duplicate what the stack knows.
+- Scope: `IntentDialog`; the services it frames must call `notifyReadyToUse`.
+
+## 2026-12-17, [Architecture] A dialog can stay docked while the page is used
+
+- Decision: `DockedDialog` is a non-modal dialog docked at the bottom right of the window: no backdrop, no `aria-hidden` on the page, no focus trap, no Escape; only its own close button closes it. It sits under the modals (`zIndex.drawer`), goes full screen on mobile, and takes `size` and `draggable` like `Dialog`. In TwakeSpace it takes only its own box on the overlay.
+- Decided by: Camille Moussu (front-end developer), 2026-12-17, [#307](https://github.com/linagora/twake-ui/pull/307)
+- Why: the composer of Twake Mail, opened from Calendar and Contacts, must stay open while the user keeps working in the app, and the modals of the app must still open over it.
+- Scope: `DockedDialog`.
+
+## 2026-12-17, [UX] A moved dialog stays where it was put
+
+- Decision: when a moved `draggable` dialog grows, shrinks, or the window is resized, it stays where it was put and moves only as far as needed to stay inside the window. It never goes back to the centre or to its initial place.
+- Decided by: Camille Moussu (front-end developer), 2026-12-17, [#310](https://github.com/linagora/twake-ui/pull/310), after testing the event dialogs of Calendar ([linagora/twake-calendar-frontend#2330](https://github.com/linagora/twake-calendar-frontend/pull/2330)): a moved dialog left the window when its form grew.
+- Why: the user chose where the dialog sits; a jump back to the centre would undo that choice.
+- Scope: `Dialog` and every dialog built on it, desktop.

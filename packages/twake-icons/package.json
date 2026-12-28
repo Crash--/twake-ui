@@ -1,7 +1,7 @@
 {
   "name": "@linagora/twake-icons",
   "type": "module",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "Icon library for Twake applications — SVG icons and illustrations",
   "author": "Twake",
   "license": "MIT",
@@ -29,7 +29,10 @@
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
-  "sideEffects": true,
+  "sideEffects": [
+    "./dist/Icon/styles.js",
+    "./src/Icon/styles.ts"
+  ],
   "files": [
     "dist",
     "README.md",
@@ -41,7 +44,7 @@
   },
   "scripts": {
     "check:barrel": "node scripts/check-barrel.mjs",
-    "build": "npm run build:barrel && tsup",
+    "build": "npm run clean && npm run build:barrel && tsup",
     "build:barrel": "node scripts/generate-barrel.mjs",
     "build:doc": "storybook build --output-dir storybook-static",
     "build:icons": "npm run svgo && npm run makeSvgr && npm run sprite",

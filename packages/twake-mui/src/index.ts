@@ -81,6 +81,8 @@ export type { ColorPickerCustomProps } from './components/ColorPickerCustom/inde
 export { default as ColorPicker } from './components/ColorPicker/index.js'
 export type { ColorPickerProps } from './components/ColorPicker/index.js'
 export { default as Dialog } from './components/Dialog/index.js'
+export { default as DialogDragHandle } from './components/Dialog/DialogDragHandle.js'
+export { default as DockedDialog } from './components/DockedDialog/index.js'
 export { default as Menu } from './components/Menu/index.js'
 export { default as Popover } from './components/Popover/index.js'
 export { default as StandardDialog } from './components/Dialogs/StandardDialog.js'
@@ -103,6 +105,7 @@ export { default as ExtendableFab } from './components/ExtendableFab/index.js'
 export { default as Filename } from './components/Filename/index.js'
 export { default as FilePath } from './components/FilePath/index.js'
 export { default as FilePathLink } from './components/FilePathLink/index.js'
+export { default as IntentDialog } from './components/IntentDialog/index.js'
 export { default as IntentHeader } from './components/IntentHeader/index.js'
 export { default as ListItem } from './components/ListItem/index.js'
 export { default as ListItemButton } from './components/ListItemButton/index.js'
@@ -282,6 +285,11 @@ export type {
   ColorListSize
 } from './components/ColorList/index.js'
 export type { DialogProps, DialogSize } from './components/Dialog/index.js'
+export type {
+  DockedDialogProps,
+  DockedDialogSize
+} from './components/DockedDialog/index.js'
+export type { DialogDragHandleProps } from './components/Dialog/DialogDragHandle.js'
 export type { MenuProps } from './components/Menu/index.js'
 export type { PopoverProps } from './components/Popover/index.js'
 export type { StandardDialogProps } from './components/Dialogs/StandardDialog.js'
@@ -337,6 +345,12 @@ export type {
 export type { FilenameProps } from './components/Filename/index.js'
 export type { FilePathProps } from './components/FilePath/index.js'
 export type { FilePathLinkProps } from './components/FilePathLink/index.js'
+export type {
+  IntentCreate,
+  IntentDialogProps,
+  IntentSize,
+  IntentStartOptions
+} from './components/IntentDialog/index.js'
 export type { IntentHeaderProps } from './components/IntentHeader/index.js'
 export type {
   ListItemProps,

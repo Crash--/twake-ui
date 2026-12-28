@@ -1,3 +1,44 @@
+## @linagora/twake-mui [23.5.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.5.0...@linagora/twake-mui@23.5.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **twake-mui:** Keep the content of a docked dialog inside its corners ([ea3f74b](https://github.com/linagora/twake-ui/commit/ea3f74b5edfda2c2cb33bacccb6f418ecd02ff5c))
+
+# @linagora/twake-mui [23.5.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.4.0...@linagora/twake-mui@23.5.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **twake-mui:** Keep a moved dialog inside the window when it resizes ([2f2e6fa](https://github.com/linagora/twake-ui/commit/2f2e6fab43586a9ebb90786454ad206bd2b64990))
+
+
+### Features
+
+* **twake-mui:** Dock a dialog at the bottom right without blocking the page ([4fbb24f](https://github.com/linagora/twake-ui/commit/4fbb24f95a71347ca429dd757121f5fce8b10a6a))
+
+# @linagora/twake-mui [23.4.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.3.0...@linagora/twake-mui@23.4.0) (2026-12-17)
+
+
+### Features
+
+* **twake-mui:** Add IntentDialog ([45ea08b](https://github.com/linagora/twake-ui/commit/45ea08b62237d9b033acdaf75a8e0dce5d4d1127))
+
+# @linagora/twake-mui [23.3.0](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.2...@linagora/twake-mui@23.3.0) (2026-12-16)
+
+
+### Features
+
+* **twake-mui:** Let every dialog be draggable ([706b24c](https://github.com/linagora/twake-ui/commit/706b24cecec67abbc1c7e29f489cebf1c12410da))
+* **twake-mui:** Make Dialog draggable by its title or a drag handle ([353cb23](https://github.com/linagora/twake-ui/commit/353cb231c8b2159f82929ab2c7164899658aad4b)), closes [linagora/twake-calendar-frontend#1274](https://github.com/linagora/twake-calendar-frontend/issues/1274)
+
+## @linagora/twake-mui [23.2.2](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.1...@linagora/twake-mui@23.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **twake-mui:** Keep the send button in place with a long member chip ([7615d2e](https://github.com/linagora/twake-ui/commit/7615d2ed39bca17454aa26ef818932af8b625078))
+
 ## @linagora/twake-mui [23.2.1](https://github.com/linagora/twake-ui/compare/@linagora/twake-mui@23.2.0...@linagora/twake-mui@23.2.1) (2026-12-11)
 
 
